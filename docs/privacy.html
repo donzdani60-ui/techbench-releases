@@ -23,8 +23,8 @@
 <script type="text/plain" id="md-source">
 # TechBench — Privacy Policy
 
-**Version:** v2
-**Effective date:** 2026-09-04
+**Version:** v3
+**Effective date:** 2026-12-09
 **Contact:** **donzdani60@gmail.com**
 
 This Privacy Policy explains what data TechBench ("we", "the app") collects,
@@ -83,6 +83,17 @@ entitlements.
 non-personal hardware identifiers (model, serial, board number) to select the
 correct schematic and golden values.
 
+**Device identifier for the free allowance (Android).** To apply the free AI
+allowance fairly, the Android app creates a one-way hash (SHA-256) of your
+device's Android ID combined with an app-specific value, and sends that hash
+with AI requests. The Android ID itself never leaves your device, and the hash
+cannot be turned back into it. Against the hash we store only the number of
+free AI actions used as a guest and the dates the device was first and last
+seen. This record is not linked to your account, name or email, is not used
+for advertising or to track you across other apps, and is not shared beyond
+the processors listed in §5. It is kept for 12 months from last use and then
+deleted automatically (see §6).
+
 **Locally-stored settings.** Preferences such as calibration and display
 options are stored **only on your device** and are never sent to our
 servers.
@@ -90,7 +101,8 @@ servers.
 ## 4. How we use your data
 
 - To provide the diagnostic and reference features you request.
-- To enforce the free trial and manage subscription entitlements.
+- To enforce the free trial, including limiting the guest allowance per
+  device, and manage subscription entitlements.
 - To keep your private library and repair history available across your
   devices when you are signed in.
 - To respond to support and legal (takedown) requests.
@@ -125,6 +137,12 @@ We keep your account data and content for as long as your account exists. When
 you delete your account (see §7), your associated records are removed from our
 active databases. Backups are rotated on a rolling basis.
 
+**Guest device data.** The hashed device identifier and its count of free AI
+actions are kept for 12 months from the last time the device used the free
+allowance, and are then deleted automatically. Because this record is not
+linked to an account, deleting your account does not remove it; it is removed
+by the 12-month automatic deletion.
+
 ## 7. Your rights & choices
 
 - **Access / export:** email us to request a copy of your data.
@@ -133,6 +151,9 @@ active databases. Backups are rotated on a rolling basis.
   **Settings → Account → Delete account**. You may also email
   **donzdani60@gmail.com** with the subject "Account deletion". Deletion is
   irreversible.
+- **Guest device data:** this record is not linked to your account, so we
+  cannot find it from your name or email address. It is deleted automatically
+  12 months after the device last used the free allowance.
 - **Stay anonymous:** you may use the free trial without creating an account.
 - **UK/EU users:** you additionally have the rights provided by the UK GDPR /
   GDPR (rectification, restriction, objection, portability, and the right to
