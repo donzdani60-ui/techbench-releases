@@ -9,7 +9,7 @@
     <image:image><image:loc>https://donzdani60-ui.github.io/techbench-releases/media/04-board-scanner-macbook.png</image:loc><image:title>TechBench Board Scanner</image:title></image:image>
     <video:video>
       <video:thumbnail_loc>https://donzdani60-ui.github.io/techbench-releases/media/promo-poster.png</video:thumbnail_loc>
-      <video:title>TechBench: Electronics Repair – app tour</video:title>
+      <video:title>TechBench: Board Repair Diagnostics Software for Technicians – app tour</video:title>
       <video:description>Golden values, UART triage, board scanner, heatmap, power logger, thermal camera and 16 languages.</video:description>
       <video:content_loc>https://donzdani60-ui.github.io/techbench-releases/media/techbench-promo.mp4</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/GCzEg8T317g</video:player_loc>
