@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>TechBench — Payment</title>
+<style>
+  body { background:#0b1020; color:#cdd9ff; font-family:'Segoe UI',system-ui,sans-serif;
+         line-height:1.65; max-width:820px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { color:#ffd54f; font-size:1.7em; border-bottom:2px solid #232c52; padding-bottom:12px; }
+  a { color:#4fc3f7; } strong { color:#ffffff; }
+  .nav { margin-bottom:24px; } .nav a { margin-right:18px; }
+  .box { background:#121a36; border:1px solid #232c52; border-radius:12px; padding:20px 22px; margin:24px 0; }
+  .box p { margin:0; font-size:1.08em; }
+  .small { color:#9fb4e8; font-size:0.95em; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="index.html">TechBench</a><a href="pricing.html">Pricing</a><a href="refund.html">Refund Policy</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
+
+<h1 id="title">Thank you</h1>
+
+<div class="box" role="status" aria-live="polite">
+  <p id="message">If you have just paid, go back to the TechBench app. Pro unlocks on your account as soon as the payment is confirmed, usually within a few seconds.</p>
+</div>
+
+<p class="small" id="help">Pro not showing after a few minutes? In the app, open the Pro screen and choose Restore purchase. If that does not help, email <a href="mailto:donzdani60@gmail.com">donzdani60@gmail.com</a> from the address on your TechBench account.</p>
+
+<p class="small">A receipt is sent to your email by our payment provider. You can cancel at any time from the app and keep Pro until the end of the period you have paid for. See the <a href="refund.html">Refund Policy</a>.</p>
+
+<p class="small">TechBench is operated by Mohammed Donzo, trading as TechBench Electronics Repair — diagnostics software products, 45 Clifton Court, Thorne, Doncaster, DN8 4BH, United Kingdom.</p>
+
+<script>
+(function () {
+  // Where the TechBench server confirms a payment. The server reads the
+  // subscription from the payment provider itself; this page only passes on
+  // the subscription number from the address it was opened with.
+  var CONFIRM = 'https://techbench-backend.onrender.com/api/webhooks/dodo/confirm';
+  var EVERY_MS = 4000;
+  var MAX_TRIES = 45;   // about three minutes
+
+  var TEXT = {
+    checking: ['Confirming your payment', 'One moment. This page is checking your payment with TechBench.'],
+    active: ['Payment confirmed', 'TechBench Pro is now active on your account. You can close this tab and go back to the TechBench app.'],
+    pending: ['Payment is being confirmed', 'This page checks again every few seconds. You can leave it open, or go back to the TechBench app: Pro unlocks there as soon as the payment is confirmed.'],
+    failed: ['Payment not completed', 'No subscription was started and you have not been charged for one. Go back to the TechBench app and choose Subscribe to try again.'],
+    invalid: ['We could not match this payment', 'If you have paid, go back to the TechBench app: Pro unlocks there once the payment is confirmed. If it does not, use the email address below.'],
+    slow: ['Still waiting for confirmation', 'This is taking longer than usual. If you have paid, Pro will unlock in the TechBench app once the payment is confirmed. You can close this tab.']
+  };
+
+  var title = document.getElementById('title');
+  var message = document.getElementById('message');
+  function show(key) {
+    title.textContent = TEXT[key][0];
+    message.textContent = TEXT[key][1];
+    document.title = 'TechBench — ' + TEXT[key][0];
+  }
+
+  var subscription = '';
+  try {
+    subscription = new URLSearchParams(window.location.search).get('subscription_id') || '';
+    // The payment provider adds the buyer's email and other details to this
+    // address. Take them out of the address bar and the browser history.
+    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
+  } catch (e) { /* an old browser: the page still shows the general message */ }
+
+  // Opened without a payment: keep the general message already on the page.
+  if (!/^[A-Za-z0-9_-]{4,100}$/.test(subscription)) return;
+
+  var tries = 0;
+  function again() {
+    if (tries >= MAX_TRIES) return show('slow');
+    window.setTimeout(check, EVERY_MS);
+  }
+  function check() {
+    tries += 1;
+    window.fetch(CONFIRM, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ subscription_id: subscription }),
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer'
+    }).then(function (res) {
+      return res.json();
+    }).then(function (answer) {
+      var outcome = answer && answer.outcome;
+      if (outcome === 'active' || outcome === 'failed' || outcome === 'invalid') return show(outcome);
+      show('pending');   // 'pending', or the server could not reach the provider yet
+      again();
+    }).catch(function () {
+      show('pending');
+      again();
+    });
+  }
+  show('checking');
+  check();
+})();
+</script>
+</body>
+</html>
